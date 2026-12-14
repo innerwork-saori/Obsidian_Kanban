@@ -1,0 +1,13 @@
+filters:
+  and:
+    - file.inFolder("客戶")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 總表
+    order:
+      - file.name
+      - 產業
+      - 聯絡人
+      - 合作開始
+      - 付款習慣

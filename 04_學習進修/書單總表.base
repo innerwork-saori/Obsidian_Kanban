@@ -1,0 +1,18 @@
+filters:
+  and:
+    - file.inFolder("資料庫/書單")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 總表
+    order:
+      - file.name
+      - 作者
+      - 分類
+      - 狀態
+      - 讀完日
+      - 評分
+      - 一句話心得
+    sort:
+      - property: 讀完日
+        direction: DESC

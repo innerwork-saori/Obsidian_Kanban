@@ -1,0 +1,22 @@
+/* sticky-table：Bases 表格視圖的隔行換色（橫列）。淺色、深色模式都適用，可搭配任何 sticky 主題 */
+.bases-view[data-view-type='table'] {
+  --zebra: rgba(244, 217, 91, .10);
+  --zebra-hover: rgba(244, 217, 91, .20);
+}
+
+/* 隔行換色：偶數列淡黃底（用半透明，所以淺色和深色底都自然） */
+.bases-view[data-view-type='table'] :is(.bases-tbody, .bases-table-body, [class*='bases-table']) .bases-tr:nth-child(even),
+.bases-view[data-view-type='table'] :is(.bases-tbody, .bases-table-body, [class*='bases-table']) .bases-tr:nth-child(even) > * {
+  background-color: var(--zebra) !important;
+}
+.bases-view[data-view-type='table'] .bases-tr:hover,
+.bases-view[data-view-type='table'] .bases-tr:hover > * {
+  background-color: var(--zebra-hover) !important;
+}
+
+/* 表頭：粗體、置中，底下一條淡黃線 */
+.bases-view[data-view-type='table'] :is(.bases-thead, .bases-table-header, [class*='bases-th']) {
+  font-weight: 700;
+  text-align: center;
+  background-color: rgba(244, 217, 91, .22) !important;
+}

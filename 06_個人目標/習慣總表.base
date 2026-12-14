@@ -1,0 +1,17 @@
+filters:
+  and:
+    - file.inFolder("資料庫/習慣")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 總表
+    order:
+      - file.name
+      - 領域
+      - 頻率
+      - 開始日
+      - 狀態
+      - 提醒方式
+    sort:
+      - property: 開始日
+        direction: DESC

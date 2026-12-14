@@ -1,0 +1,18 @@
+filters:
+  and:
+    - file.inFolder("資料庫/Podcast")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 總表
+    order:
+      - file.name
+      - 集數
+      - 上架日
+      - 來賓
+      - 收聽連結
+      - 短影音
+      - 文章
+    sort:
+      - property: 集數
+        direction: DESC

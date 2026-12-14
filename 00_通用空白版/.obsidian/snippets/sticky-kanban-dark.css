@@ -1,0 +1,103 @@
+/* sticky-kanban-dark：Bases 看板卡片改成便利貼（深色）。
+   只改外觀，不動排版（位置／高度／內外距由 Obsidian 自己算），所以捲動、拖曳都正常。
+   搭配 sticky-dark-ui 使用。 */
+.bases-view[data-view-type='kanban'] {
+  --lane: #2b271e;
+  --note-ink: #3b3426;
+  --note-ink-soft: #6b6048;
+  --note-shadow: 2px 3px 0 rgba(0,0,0,.35), 5px 8px 14px rgba(0,0,0,.5);
+  --hand: "jf-openhuninn-2.0", "jf-openhuninn-1.1", "Segoe Print", "Microsoft JhengHei UI", sans-serif;
+}
+
+/* 欄 */
+.bases-view[data-view-type='kanban'] .bases-kanban-column {
+  background: var(--lane) !important;
+  border: 0;
+  border-radius: 6px;
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-column-header,
+.bases-view[data-view-type='kanban'] .bases-kanban-column-header * {
+  color: #f4d95b !important;
+  font-family: var(--hand);
+  font-weight: 700;
+}
+
+/* 卡片：便利貼（不設 position／padding／margin／height，保留原生座標） */
+.bases-view[data-view-type='kanban'] .bases-kanban-card {
+  background: #ffe97a;
+  color: var(--note-ink);
+  border: 0;
+  border-radius: 2px;
+  overflow: visible;
+  box-shadow: var(--note-shadow);
+  transition: translate .15s ease, box-shadow .15s ease;
+  --text-normal: var(--note-ink);
+  --text-muted: var(--note-ink-soft);
+  --text-faint: #8c8264;
+  --text-accent: #b45309;
+  --link-color: #b45309;
+  --link-external-color: #b45309;
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-card:nth-child(4n+2) { background: #c9f0a8; }
+.bases-view[data-view-type='kanban'] .bases-kanban-card:nth-child(4n+3) { background: #ffc4d0; }
+.bases-view[data-view-type='kanban'] .bases-kanban-card:nth-child(4n)   { background: #aee0ff; }
+.bases-view[data-view-type='kanban'] .bases-kanban-card:hover { translate: 0 -3px; box-shadow: 3px 5px 0 rgba(0,0,0,.4), 8px 14px 22px rgba(0,0,0,.55); }
+
+/* 膠帶、折角（卡片本身已是絕對定位，直接當定位基準） */
+.bases-view[data-view-type='kanban'] .bases-kanban-card::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  translate: -50% 0;
+  width: 60px;
+  height: 14px;
+  background: rgba(255,255,255,.6);
+  box-shadow: 0 1px 2px rgba(0,0,0,.18);
+  rotate: -2deg;
+  pointer-events: none;
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, rgba(120,80,0,.22) 50%, var(--lane) 50%);
+  pointer-events: none;
+}
+
+/* 卡片內容：只用左右內距把字推離邊緣（不影響高度），標題手寫體，屬性名稱變淡 */
+.bases-view[data-view-type='kanban'] .bases-kanban-card-property {
+  padding-inline: 18px;
+  box-sizing: border-box;
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-card-property.mod-title .bases-kanban-card-line {
+  font-family: var(--hand);
+  font-weight: 700;
+  color: var(--note-ink);
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-card-label { color: var(--note-ink-soft); }
+.bases-view[data-view-type='kanban'] .bases-kanban-card-line  { color: var(--note-ink); }
+.bases-view[data-view-type='kanban'] .bases-kanban-card a     { color: #b45309; }
+
+/* 膠帶：和筆記頁面上方那條完全一樣（76×20、半透明白、微斜），貼在卡片上緣外面一點 */
+.bases-view[data-view-type='kanban'] .bases-kanban-card {
+  contain: none !important;
+  content-visibility: visible !important;
+  overflow: visible !important;
+}
+.bases-view[data-view-type='kanban'] .bases-kanban-card::before {
+  top: -11px;
+  width: 76px;
+  height: 20px;
+  background: rgba(255,255,255,.55);
+  box-shadow: 0 1px 2px rgba(0,0,0,.3);
+  rotate: -2deg;
+  z-index: 1;
+}
+/* 欄頂多留一點空間，第一張卡片的膠帶才不會被切掉 */
+.bases-view[data-view-type='kanban'] .bases-kanban-column-content {
+  padding-top: 14px;
+}

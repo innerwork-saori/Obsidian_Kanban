@@ -1,0 +1,23 @@
+filters:
+  and:
+    - file.inFolder("任務")
+    - file.ext == "md"
+views:
+  - type: kanban
+    name: 看板
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - 待辦
+      - 本週要做
+      - 進行中
+      - 待複習
+      - 完成
+      - 
+    order:
+      - file.name
+      - type
+      - 課程
+      - 截止日
+      - 複習日

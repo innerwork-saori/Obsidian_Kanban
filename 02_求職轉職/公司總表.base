@@ -1,0 +1,15 @@
+filters:
+  and:
+    - file.inFolder("資料庫/公司")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 總表
+    order:
+      - file.name
+      - 產業
+      - 規模
+      - 地點
+      - 官網
+      - 評價
+      - 認識的人

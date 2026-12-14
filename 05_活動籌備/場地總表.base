@@ -1,0 +1,14 @@
+filters:
+  and:
+    - file.inFolder("資料庫/場地")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 總表
+    order:
+      - file.name
+      - 地點
+      - 容納人數
+      - 費用
+      - 設備
+      - 聯絡方式

@@ -1,0 +1,14 @@
+filters:
+  and:
+    - file.inFolder("資料庫/講者")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 總表
+    order:
+      - file.name
+      - 專長
+      - 聯絡方式
+      - 合作次數
+      - 講師費
+      - 評價

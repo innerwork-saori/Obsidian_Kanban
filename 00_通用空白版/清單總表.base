@@ -1,0 +1,16 @@
+filters:
+  and:
+    - file.inFolder("資料庫/清單")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 總表
+    order:
+      - file.name
+      - 分類
+      - 狀態
+      - 連結
+      - 備註
+    sort:
+      - property: 分類
+        direction: ASC

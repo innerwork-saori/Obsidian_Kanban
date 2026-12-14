@@ -1,0 +1,25 @@
+filters:
+  and:
+    - file.inFolder("應徵")
+    - file.ext == "md"
+views:
+  - type: kanban
+    name: 看板
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - 想投
+      - 準備中
+      - 已投遞
+      - 面試中
+      - 等結果
+      - 已結束
+      - 
+    order:
+      - file.name
+      - 公司
+      - 方向
+      - 投遞日
+      - 下一步日期
+      - 結果

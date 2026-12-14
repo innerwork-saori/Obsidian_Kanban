@@ -1,0 +1,10 @@
+{
+  "cssTheme": "",
+  "accentColor": "#4d1dbf",
+  "enabledCssSnippets": [
+    "sticky-kanban",
+    "sticky-table",
+    "sticky-ui"
+  ],
+  "showRibbon": true
+}

@@ -1,0 +1,18 @@
+filters:
+  and:
+    - file.inFolder("資料庫/文章")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 總表
+    order:
+      - file.name
+      - 發布日
+      - 分類
+      - 文章連結
+      - 草稿
+      - 電子報
+      - 社群
+    sort:
+      - property: 發布日
+        direction: DESC

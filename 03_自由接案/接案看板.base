@@ -1,0 +1,25 @@
+filters:
+  and:
+    - file.inFolder("案子")
+    - file.ext == "md"
+views:
+  - type: kanban
+    name: 看板
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - 洽談中
+      - 已報價
+      - 進行中
+      - 交付驗收
+      - 待收款
+      - 已結案
+      - 
+    order:
+      - file.name
+      - type
+      - 客戶
+      - 金額
+      - 截止日
+      - 收款日

@@ -1,0 +1,22 @@
+filters:
+  and:
+    - file.inFolder("行動")
+    - file.ext == "md"
+views:
+  - type: kanban
+    name: 看板
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - 想做
+      - 這個月
+      - 進行中
+      - 完成
+      - 放下
+      - 
+    order:
+      - file.name
+      - 領域
+      - 目標
+      - 預計完成

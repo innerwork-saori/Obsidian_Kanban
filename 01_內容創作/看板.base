@@ -1,0 +1,23 @@
+filters:
+  and:
+    - file.inFolder("卡片")
+    - file.ext == "md"
+views:
+  - type: kanban
+    name: 看板
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - 靈感池
+      - 本月要做
+      - 製作中
+      - 已排程
+      - 已發布
+      - 
+    order:
+      - file.name
+      - type
+      - 系列
+      - 發布日
+      - 錄音日

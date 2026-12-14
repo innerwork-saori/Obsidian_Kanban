@@ -1,0 +1,19 @@
+filters:
+  and:
+    - file.inFolder("資料庫/收款")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 總表
+    order:
+      - file.name
+      - 客戶
+      - 案子
+      - 金額
+      - 請款日
+      - 應收日
+      - 實收日
+      - 狀態
+    sort:
+      - property: 應收日
+        direction: DESC

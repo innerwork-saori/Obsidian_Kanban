@@ -1,0 +1,26 @@
+filters:
+  and:
+    - file.inFolder("活動")
+    - file.ext == "md"
+views:
+  - type: kanban
+    name: 看板
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - 構想
+      - 確定舉辦
+      - 籌備中
+      - 報名中
+      - 已結束
+      - 
+    order:
+      - file.name
+      - type
+      - 系列
+      - 活動日
+      - 場地
+      - 講者
+      - 名額
+      - 報名數

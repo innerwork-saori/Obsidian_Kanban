@@ -1,0 +1,17 @@
+filters:
+  and:
+    - file.inFolder("資料庫/人脈")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 總表
+    order:
+      - file.name
+      - 公司
+      - 職稱
+      - 認識管道
+      - 上次聯絡
+      - 可以請教
+    sort:
+      - property: 上次聯絡
+        direction: DESC
