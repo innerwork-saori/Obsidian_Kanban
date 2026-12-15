@@ -10,7 +10,7 @@ views:
       direction: ASC
     groupOrder:
       - 待辦池
-      - 本迭代
+      - 本週要做
       - 開發中
       - 審查中
       - 完成
