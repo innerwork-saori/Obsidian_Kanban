@@ -18,6 +18,7 @@ views:
     order:
       - file.name
       - 類型
+      - 負責人
       - 優先
       - 里程碑
       - 截止日
