@@ -46,6 +46,7 @@
 | [04_學習進修](04_學習進修/) | 學生、自學、考證照 | 任務 | 課程 | 書單 | 待辦 → 本週要做 → 進行中 → 待複習 → 完成 |
 | [05_活動籌備](05_活動籌備/) | 辦工作坊、講座、讀書會 | 活動 | 活動系列 | 講者、場地 | 構想 → 確定舉辦 → 籌備中 → 報名中 → 已結束 |
 | [06_個人目標](06_個人目標/) | 生活與個人目標 | 行動 | 目標 | 習慣 | 想做 → 這個月 → 進行中 → 完成 → 放下 |
+| [07_軟體開發](07_軟體開發/) | Side project、個人產品、小團隊開發 | 任務 | 里程碑 | 決策紀錄、除錯筆記 | 待辦池 → 本迭代 → 開發中 → 審查中 → 完成 |
 
 沒有剛好適合的？從 `00_通用空白版` 開始，照 [自訂你的架構.md](自訂你的架構.md) 改名就好。
 
@@ -99,4 +100,4 @@
 
 ## English summary
 
-Ready-to-use **Obsidian Bases kanban** vault templates (Traditional Chinese), one standalone vault per use case: generic, content creation, job search, freelancing, studying, event planning, and personal goals. Each vault has a kanban `.base`, table bases for its "database" folders, card templates, examples (files prefixed `範例－`), an `AGENTS.md` handbook for AI agents (Claude Code / Codex) with two sub-agents, and optional sticky-note CSS snippets. Requires Obsidian 1.14+ with the core Bases plugin; no community plugins.
+Ready-to-use **Obsidian Bases kanban** vault templates (Traditional Chinese), one standalone vault per use case: generic, content creation, job search, freelancing, studying, event planning, personal goals, and software development. Each vault has a kanban `.base`, table bases for its "database" folders, card templates, examples (files prefixed `範例－`), an `AGENTS.md` handbook for AI agents (Claude Code / Codex) with two sub-agents, and optional sticky-note CSS snippets. Requires Obsidian 1.14+ with the core Bases plugin; no community plugins.

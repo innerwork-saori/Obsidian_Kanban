@@ -1,0 +1,273 @@
+/* sticky-ui：便利貼風。奶油色桌面 + 黃色便利貼 + 膠帶 + 螢光筆標題（建議用淺色模式） */
+body:is(.theme-light,.theme-dark) {
+  color-scheme: light;
+  --hand: "jf-openhuninn-2.0", "jf-openhuninn-1.1", "Segoe Print", "Microsoft JhengHei UI", sans-serif;
+  --font-interface-theme: "Microsoft JhengHei UI", "Noto Sans TC", sans-serif;
+  --font-text-theme: "Microsoft JhengHei UI", "Noto Sans TC", sans-serif;
+
+  --background-primary: #fbf7ea;
+  --background-primary-alt: #f6efd6;
+  --background-secondary: #f1e9cf;
+  --background-secondary-alt: #f1e9cf;
+  --background-modifier-border: #e0d5b1;
+  --background-modifier-hover: rgba(240,190,40,.18);
+  --background-modifier-form-field: #fffdf5;
+  --titlebar-background: #f1e9cf;
+  --titlebar-background-focused: #f1e9cf;
+  --titlebar-text-color: #3b3426;
+  --titlebar-text-color-focused: #3b3426;
+  --tab-container-background: #f1e9cf;
+  --ribbon-background: #f1e9cf;
+
+  --text-normal: #3b3426;
+  --text-muted: #7a6f55;
+  --text-faint: #a89d82;
+  --text-accent: #b45309;
+  --text-accent-hover: #d97706;
+  --text-on-accent: #3b3426;
+  --interactive-accent: #f2b705;
+  --interactive-accent-hover: #ffc72c;
+  --text-selection: rgba(242,183,5,.4);
+  --list-marker-color: #e0a800;
+  --icon-color: #7a6f55;
+  --icon-color-hover: #3b3426;
+  --divider-color: #e0d5b1;
+
+  --nav-item-size: 14px;
+  --nav-item-background-hover: rgba(240,190,40,.18);
+  --nav-item-background-active: #ffe97a;
+  --nav-item-color-active: #3b3426;
+
+  --h1-color: #3b3426; --h2-color: #3b3426; --h3-color: #8a5a00;
+  --radius-s: 3px; --radius-m: 4px; --radius-l: 6px;
+  --blockquote-border-thickness: 0px;
+  --code-background: #f3e9b8;
+  --code-normal: #3b3426; --code-comment: #a89d82; --code-keyword: #b45309;
+  --code-string: #4d7c0f; --code-tag: #be123c; --code-function: #7c3aed;
+  --file-line-width: 100%;
+  --file-margins: 18px 28px;
+  --line-height-normal: 1.8;
+  --sticky-shadow: 2px 3px 0 rgba(120,90,0,.10), 6px 10px 18px rgba(120,90,0,.18);
+}
+
+/* 標題：螢光筆畫過下半截 */
+body:is(.theme-light,.theme-dark) .markdown-rendered :is(h1,h2) { font-family: var(--hand); width: fit-content; max-width: 100%; background: linear-gradient(transparent 58%, rgba(255,226,89,.85) 58%); padding: 0 6px; }
+body:is(.theme-light,.theme-dark) .markdown-rendered h3 { font-family: var(--hand); }
+body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 :is(.cm-header-1,.cm-header-2) { font-family: var(--hand); background: linear-gradient(transparent 58%, rgba(255,226,89,.85) 58%); }
+body:is(.theme-light,.theme-dark) .inline-title { font-family: var(--hand); }
+body:is(.theme-light,.theme-dark) .markdown-rendered hr { border: 0; border-top: 2px dashed #d6c27a; height: 0; background: none; }
+
+/* 側欄：每個筆記前有一張小便利貼 */
+body:is(.theme-light,.theme-dark) .nav-folder-title { font-weight: 700; }
+body:is(.theme-light,.theme-dark) .nav-file-title::before {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin-right: 8px;
+  align-self: center;
+  background: #ffe97a;
+  box-shadow: 1px 1px 0 rgba(120,90,0,.25);
+  rotate: -8deg;
+}
+body:is(.theme-light,.theme-dark) .nav-file-title:nth-of-type(3n+2)::before { background: #c9f0a8; rotate: 6deg; }
+body:is(.theme-light,.theme-dark) .nav-file-title:nth-of-type(3n)::before { background: #ffb3c1; rotate: -4deg; }
+body:is(.theme-light,.theme-dark) .nav-file-title.is-active { background: linear-gradient(transparent 12%, #ffe97a 12%, #ffe97a 88%, transparent 88%); border-radius: 2px; }
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active { background: #ffe97a; box-shadow: 0 -2px 0 #f2b705 inset; }
+
+/* 引用 = 黃色便利貼，上面貼一條膠帶 */
+body:is(.theme-light,.theme-dark) .markdown-rendered blockquote {
+  position: relative;
+  background: #ffe97a;
+  border: 0;
+  border-radius: 2px 2px 14px 2px;
+  padding: 18px 22px 14px;
+  margin: 22px 0;
+  box-shadow: var(--sticky-shadow);
+  font-family: var(--hand);
+  rotate: -.4deg;
+}
+body:is(.theme-light,.theme-dark) .markdown-rendered blockquote:nth-of-type(even) { rotate: .4deg; }
+body:is(.theme-light,.theme-dark) .markdown-rendered blockquote::before,
+body:is(.theme-light,.theme-dark) .metadata-container::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  translate: -50% 0;
+  width: 76px;
+  height: 20px;
+  background: rgba(255,255,255,.6);
+  box-shadow: 0 1px 2px rgba(0,0,0,.15);
+  rotate: -2deg;
+}
+body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
+  background: #ffe97a;
+  padding-left: 22px !important;
+  padding-right: 22px;
+  text-indent: 0 !important;
+  border-radius: 2px 2px 0 0;
+  padding-top: 8px;
+}
+body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote::before { display: none; }
+body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote + .cm-line.HyperMD-quote { border-radius: 0; padding-top: 0; }
+body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote:not(:has(+ .HyperMD-quote)) { border-radius: 0 0 14px 2px; padding-bottom: 8px; }
+
+/* callout = 彩色便利貼，依類型換顏色 */
+body:is(.theme-light,.theme-dark) .callout {
+  background: #ffe97a;
+  color: #3b3426;
+  border: 0;
+  border-radius: 2px 2px 14px 2px;
+  padding: 14px 20px;
+  margin: 18px 0;
+  box-shadow: var(--sticky-shadow);
+  mix-blend-mode: normal;
+  rotate: .3deg;
+}
+body:is(.theme-light,.theme-dark) .callout[data-callout="tip"], body:is(.theme-light,.theme-dark) .callout[data-callout="success"], body:is(.theme-light,.theme-dark) .callout[data-callout="check"], body:is(.theme-light,.theme-dark) .callout[data-callout="done"] { background: #c9f0a8; }
+body:is(.theme-light,.theme-dark) .callout[data-callout="warning"], body:is(.theme-light,.theme-dark) .callout[data-callout="caution"], body:is(.theme-light,.theme-dark) .callout[data-callout="attention"], body:is(.theme-light,.theme-dark) .callout[data-callout="question"], body:is(.theme-light,.theme-dark) .callout[data-callout="help"] { background: #ffd08a; }
+body:is(.theme-light,.theme-dark) .callout[data-callout="danger"], body:is(.theme-light,.theme-dark) .callout[data-callout="error"], body:is(.theme-light,.theme-dark) .callout[data-callout="failure"], body:is(.theme-light,.theme-dark) .callout[data-callout="bug"] { background: #ffb3c1; }
+body:is(.theme-light,.theme-dark) .callout[data-callout="info"], body:is(.theme-light,.theme-dark) .callout[data-callout="todo"] { background: #aee0ff; }
+body:is(.theme-light,.theme-dark) .callout[data-callout="quote"], body:is(.theme-light,.theme-dark) .callout[data-callout="example"], body:is(.theme-light,.theme-dark) .callout[data-callout="abstract"] { background: #e3d1ff; }
+body:is(.theme-light,.theme-dark) .callout-title,
+body:is(.theme-light,.theme-dark) .callout-title .callout-icon,
+body:is(.theme-light,.theme-dark) .callout-title .callout-title-inner { color: #3b3426; font-family: var(--hand); font-weight: 700; }
+body:is(.theme-light,.theme-dark) .callout-content { background: transparent; color: #3b3426; padding-left: 0; padding-right: 0; }
+
+/* 屬性 = 白色索引卡；程式碼 = 方格紙 */
+body:is(.theme-light,.theme-dark) .metadata-container {
+  position: relative;
+  background: #fffdf5;
+  border: 0;
+  border-radius: 2px;
+  padding: 18px 22px 12px;
+  margin-top: 14px;
+  box-shadow: var(--sticky-shadow);
+}
+body:is(.theme-light,.theme-dark) .markdown-rendered pre {
+  background-color: #fffdf5;
+  background-image: linear-gradient(rgba(120,160,200,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(120,160,200,.18) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 0;
+  border-radius: 2px;
+  padding: 16px 20px;
+  box-shadow: var(--sticky-shadow);
+}
+body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  background-color: #fffdf5;
+  background-image: linear-gradient(transparent calc(100% - 1px), rgba(120,160,200,.25) 0);
+  border: 0;
+  padding-left: 20px !important;
+}
+body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin { border-radius: 2px 2px 0 0; padding-top: 8px; }
+body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end { border-radius: 0 0 2px 2px; padding-bottom: 8px; }
+
+/* 表格：表頭是螢光筆黃，橫列換色 */
+body:is(.theme-light,.theme-dark) .markdown-rendered table,
+body:is(.theme-light,.theme-dark) .table-wrapper table { background: #fffdf5; border-collapse: separate !important; border-spacing: 0; border-radius: 3px; overflow: hidden; border: 0; box-shadow: var(--sticky-shadow); font-variant-numeric: tabular-nums; }
+body:is(.theme-light,.theme-dark) .markdown-rendered table th,
+body:is(.theme-light,.theme-dark) .markdown-rendered table td,
+body:is(.theme-light,.theme-dark) .table-wrapper table th,
+body:is(.theme-light,.theme-dark) .table-wrapper table td { border: 0; border-bottom: 1px dashed #e0d5b1; }
+body:is(.theme-light,.theme-dark) .markdown-rendered table thead th,
+body:is(.theme-light,.theme-dark) .table-wrapper table thead th { background: #ffe97a !important; color: #3b3426; font-weight: 700; text-align: center !important; }
+body:is(.theme-light,.theme-dark) .table-wrapper table th .table-cell-wrapper { font-weight: 700; text-align: center !important; }
+body:is(.theme-light,.theme-dark) .markdown-rendered table tbody tr:nth-child(even),
+body:is(.theme-light,.theme-dark) .table-wrapper table tbody tr:nth-child(even) { background: #fff6cf; }
+body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 .cm-table-widget table th,
+body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 .cm-table-widget table td { padding: 0 !important; }
+body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper,
+body:is(.theme-light,.theme-dark) .markdown-preview-view.markdown-rendered table th,
+body:is(.theme-light,.theme-dark) .markdown-preview-view.markdown-rendered table td { padding: 10px 16px !important; line-height: 1.7 !important; }
+
+/* 標籤、按鈕、彈出視窗 */
+body:is(.theme-light,.theme-dark) a.tag { background: #ffe97a; color: #3b3426; border-radius: 2px; padding: 1px 10px; box-shadow: 1px 2px 0 rgba(120,90,0,.2); rotate: -1deg; }
+body:is(.theme-light,.theme-dark) button:not(.clickable-icon):not(.mod-warning) { background: #fffdf5; color: #3b3426; border: 0; border-radius: 3px; box-shadow: 1px 2px 0 rgba(120,90,0,.25); }
+body:is(.theme-light,.theme-dark) button.mod-cta { background: #ffe97a; font-weight: 700; }
+body:is(.theme-light,.theme-dark) .menu,
+body:is(.theme-light,.theme-dark) .modal,
+body:is(.theme-light,.theme-dark) .prompt,
+body:is(.theme-light,.theme-dark) .suggestion-container,
+body:is(.theme-light,.theme-dark) .popover.hover-popover { background: #fff6cf; border: 0; border-radius: 3px; box-shadow: var(--sticky-shadow); }
+body:is(.theme-light,.theme-dark) .status-bar { background: #f1e9cf; border: 0; }
+body:is(.theme-light,.theme-dark) ::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+body:is(.theme-light,.theme-dark) ::-webkit-scrollbar-thumb,
+body:is(.theme-light,.theme-dark) ::-webkit-scrollbar-thumb:hover { background: #e0d09a; border: 0; border-radius: 999px; }
+
+/* 修正：分頁轉角。拿掉圓弧，讓分頁底色一致 */
+body:is(.theme-light,.theme-dark) {
+  --tab-curve: 0px;
+  --tab-radius-active: 4px;
+  --tab-background-active: #ffe97a;
+  --tab-background-active-focused: #ffe97a;
+}
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active::before,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active::after,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner::before,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner::after { display: none; }
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active { border-radius: 4px 4px 0 0; box-shadow: inset 0 -3px 0 #f2b705; }
+
+/* 修正：下拉選單與表單元件在深色基礎模式下看不到字 */
+body:is(.theme-light,.theme-dark) {
+  --interactive-normal: #fffdf5;
+  --interactive-hover: #fff6cf;
+  --background-modifier-border-hover: #d6c27a;
+  --background-modifier-active-hover: rgba(240,190,40,.28);
+  --background-modifier-cover: rgba(59,52,38,.35);
+}
+body:is(.theme-light,.theme-dark) select,
+body:is(.theme-light,.theme-dark) .dropdown {
+  background-color: #fffdf5;
+  color: #3b3426;
+  border: 0;
+  border-radius: 3px;
+  box-shadow: 1px 2px 0 rgba(120,90,0,.25);
+}
+body:is(.theme-light,.theme-dark) select:hover,
+body:is(.theme-light,.theme-dark) .dropdown:hover { background-color: #fff6cf; }
+body:is(.theme-light,.theme-dark) input[type="text"],
+body:is(.theme-light,.theme-dark) input[type="search"],
+body:is(.theme-light,.theme-dark) input[type="number"],
+body:is(.theme-light,.theme-dark) textarea { background: #fffdf5; color: #3b3426; border: 1px solid #e0d5b1; border-radius: 3px; }
+
+/* 修正：左側小便利貼加深顏色、加邊框、放大一點 */
+body:is(.theme-light,.theme-dark) .nav-file-title::before {
+  width: 14px;
+  height: 14px;
+  background: #ffd23f;
+  border: 1px solid rgba(120,80,0,.55);
+  box-shadow: 1px 2px 0 rgba(120,80,0,.3);
+}
+body:is(.theme-light,.theme-dark) .nav-file-title:nth-of-type(3n+2)::before { background: #8fd45a; }
+body:is(.theme-light,.theme-dark) .nav-file-title:nth-of-type(3n)::before { background: #ff8fa8; }
+
+/* 小便利貼改成帶折角的貼紙造型 */
+body:is(.theme-light,.theme-dark) .nav-file-title::before {
+  width: 16px;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 1.5H14.5V9.5L9.5 14.5H1.5Z' fill='%23ffd23f' stroke='%237a5000' stroke-opacity='.6' stroke-linejoin='round'/%3E%3Cpath d='M14.5 9.5L9.5 14.5V9.5Z' fill='%23e0a800' stroke='%237a5000' stroke-opacity='.6' stroke-linejoin='round'/%3E%3Cpath d='M4 5H12M4 8H10' stroke='%237a5000' stroke-opacity='.25' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(1px 2px 0 rgba(120,80,0,.28));
+}
+body:is(.theme-light,.theme-dark) .nav-file-title:nth-of-type(3n+2)::before { background: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 1.5H14.5V9.5L9.5 14.5H1.5Z' fill='%238fd45a' stroke='%237a5000' stroke-opacity='.6' stroke-linejoin='round'/%3E%3Cpath d='M14.5 9.5L9.5 14.5V9.5Z' fill='%235fa832' stroke='%237a5000' stroke-opacity='.6' stroke-linejoin='round'/%3E%3Cpath d='M4 5H12M4 8H10' stroke='%237a5000' stroke-opacity='.25' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+body:is(.theme-light,.theme-dark) .nav-file-title:nth-of-type(3n)::before { background: url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 1.5H14.5V9.5L9.5 14.5H1.5Z' fill='%23ff8fa8' stroke='%237a5000' stroke-opacity='.6' stroke-linejoin='round'/%3E%3Cpath d='M14.5 9.5L9.5 14.5V9.5Z' fill='%23e0607f' stroke='%237a5000' stroke-opacity='.6' stroke-linejoin='round'/%3E%3Cpath d='M4 5H12M4 8H10' stroke='%237a5000' stroke-opacity='.25' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* 修正：使用中的 tab 是黃底，文字／圖示固定深褐色 */
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner-title,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner-icon svg,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner-close-button,
+body:is(.theme-light,.theme-dark) .workspace-tab-header.is-active .workspace-tab-header-inner-close-button svg {
+  color: #3b3426 !important;
+  --icon-color: #3b3426;
+  --icon-color-hover: #3b3426;
+  --icon-color-active: #3b3426;
+  --tab-text-color-active: #3b3426;
+  --tab-text-color-focused-active: #3b3426;
+  --tab-text-color-focused-active-current: #3b3426;
+  opacity: 1;
+}

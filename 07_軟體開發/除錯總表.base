@@ -1,0 +1,16 @@
+filters:
+  and:
+    - file.inFolder("資料庫/除錯筆記")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 總表
+    order:
+      - file.name
+      - 分類
+      - 環境
+      - 發生日
+      - 解決了嗎
+    sort:
+      - property: 發生日
+        direction: DESC

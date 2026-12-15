@@ -1,0 +1,16 @@
+filters:
+  and:
+    - file.inFolder("資料庫/決策紀錄")
+    - file.ext == "md"
+views:
+  - type: table
+    name: 總表
+    order:
+      - file.name
+      - 狀態
+      - 決定日
+      - 里程碑
+      - 影響範圍
+    sort:
+      - property: 決定日
+        direction: DESC
